@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Memories | Love Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0a19;
+      --glass-bg: rgba(30, 18, 42, 0.58);
+      --glass-border: rgba(255, 192, 203, 0.22);
+      --glass-hover: rgba(244, 114, 182, 0.16);
+      --accent-rose: #f472b6;
+      --accent-pink: #ec4899;
+      --accent-purple: #a855f7;
+      --accent-gold: #fde047;
+      --text-main: #fff1f2;
+      --text-muted: #d8c2cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Padauk', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Romantic Twilight Background */
+    .bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(244, 114, 182, 0.24), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.12), transparent 50%),
+        linear-gradient(160deg, #0d0816 0%, #1d102a 48%, #2e132b 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.38;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--accent-rose);
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: var(--accent-purple);
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    /* Floating Hearts & Sparkles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(251, 113, 133, 0.55);
+      animation: rise linear infinite;
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.7);
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 10px 2px rgba(253, 224, 71, 0.75);
+      animation: twinkle 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-110vh) translateX(25px) rotate(20deg) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+    }
+
+    /* Top Header Card */
+    .header-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #fff1f2, #fbcfe8, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box::before {
+      content: "⌕";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 38px;
+      border-radius: 99px;
+      border: 1px solid var(--glass-border);
+      background: rgba(15, 10, 25, 0.55);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.25s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.22);
+    }
+
+    /* Main Player Card */
+    .player-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 18px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      margin-bottom: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Auto Aspect Ratio Video Container */
+    .video-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 192, 203, 0.16);
+      transition: all 0.35s ease;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s ease;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .video-frame.portrait {
+      aspect-ratio: 9 / 16;
+      max-width: 340px;
+      max-height: 68vh;
+      margin: 0 auto;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .video-frame.square {
+      aspect-ratio: 1 / 1;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #ffe4e6;
+      font-size: 0.86rem;
+    }
+
+    .error-banner.show {
+      display: block;
+    }
+
+    .player-info {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .now-playing h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffe4e6;
+    }
+
+    .now-playing span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .ratio-pill {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(244, 114, 182, 0.16);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #fbcfe8;
+      white-space: nowrap;
+    }
+
+    .control-buttons {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 99px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(244, 114, 182, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f472b6, #a855f7);
+      border: none;
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+    }
+
+    .auto-toggle {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .auto-toggle input {
+      accent-color: var(--accent-rose);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Playlist Section */
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffe4e6;
+      padding: 0 4px;
+    }
+
+    .section-title span {
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Horizontal Card List */
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .video-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .video-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(244, 114, 182, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .video-card.active {
+      border-color: var(--accent-rose);
+      background: rgba(244, 114, 182, 0.16);
+      box-shadow: 0 0 24px rgba(244, 114, 182, 0.24);
+    }
+
+    /* Thumbnail with Real Video Preview */
+    .thumb-box {
+      width: 112px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(168, 85, 247, 0.35));
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .thumb-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 10, 25, 0.45), rgba(15, 10, 25, 0.15));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .thumb-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 2;
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(15, 10, 25, 0.72);
+      color: #ffe4e6;
+      border: 1px solid rgba(255, 192, 203, 0.25);
+    }
+
+    .video-card.active .thumb-badge {
+      background: var(--accent-rose);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+    }
+
+    .play-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(15, 10, 25, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: #fff;
+      padding-left: 2px;
+      backdrop-filter: blur(4px);
+    }
+
+    .video-card.active .play-icon {
+      padding-left: 0;
+      background: rgba(244, 114, 182, 0.85);
+      border-color: #fff;
+    }
+
+    .card-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff1f2;
+      margin-bottom: 2px;
+    }
+
+    .card-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-muted);
+      background: var(--glass-bg);
+      border-radius: 16px;
+      border: 1px dashed var(--glass-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-wrapper">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header-card">
+      <div class="brand">
+        <h1>Our Memories</h1>
+        <p>❤ အမှတ်တရ ချစ်သူ ဗီဒီယို ၁၀ ပုဒ် (1vd.mp4 - 10vd.mp4)</p>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ဗီဒီယို ရှာဖွေရန်..." />
+      </div>
+    </header>
+
+    <!-- Main Player -->
+    <section class="player-card" id="playerSection">
+      <div class="video-stage">
+        <div class="video-frame" id="videoFrame">
+          <video id="mainVideo" controls playsinline preload="metadata">
+            <source src="1vd.mp4" type="video/mp4" />
+            သင့် browser သည် video tag ကို support မလုပ်ပါ။
+          </video>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error-banner">
+        <strong>သတိပြုရန်:</strong> <span id="missingFile">1vd.mp4</span> ဖိုင်ကို ရှာမတွေ့ပါ။ ဗီဒီယိုဖိုင်များကို ဒီ <code>index.html</code> ရှိတဲ့ folder ထဲမှာ ထည့်ပေးပါ။
+      </div>
+
+      <div class="player-info">
+        <div class="now-playing">
+          <h2 id="currentTitle">❤ အမှတ်တရ ၁</h2>
+          <span id="currentFile">ဖိုင်အမည်: 1vd.mp4</span>
+        </div>
+        <span class="ratio-pill" id="ratioPill">Auto</span>
+      </div>
+
+      <div class="control-buttons">
+        <button class="btn" id="prevBtn">← အရှေ့</button>
+        <button class="btn btn-primary" id="nextBtn">နောက်တစ်ပုဒ် →</button>
+      </div>
+
+      <label class="auto-toggle">
+        <input type="checkbox" id="autoNextToggle" checked />
+        အလိုအလျောက် ဆက်ဖွင့်ရန်
+      </label>
+    </section>
+
+    <!-- Playlist -->
+    <div class="section-title">
+      <div>❤ ဗီဒီယို စာရင်း</div>
+      <span id="countLabel">၁၀ ပုဒ်</span>
+    </div>
+
+    <div class="video-list" id="videoList"></div>
+  </div>
+
+  <script>
+    // Floating Hearts & Sparkles
+    const particlesEl = document.getElementById('particles');
+    const heartSymbols = ['❤', '♥', '💕'];
+
+    for (let i = 0; i < 16; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (12 + Math.random() * 16) + 'px';
+      heart.style.animationDuration = (11 + Math.random() * 11) + 's';
+      heart.style.animationDelay = (Math.random() * 9) + 's';
+      particlesEl.appendChild(heart);
+    }
+
+    for (let i = 0; i < 24; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.top = Math.random() * 100 + 'vh';
+      sparkle.style.animationDuration = (2.2 + Math.random() * 3) + 's';
+      sparkle.style.animationDelay = (Math.random() * 4) + 's';
+      particlesEl.appendChild(sparkle);
+    }
+
+    // Playlist Data
+    const myanmarDigits = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+    const toMyanmarNumber = (num) =>
+      String(num).split('').map(d => myanmarDigits[d] || d).join('');
+
+    const videos = Array.from({ length: 10 }, (_, i) => {
+      const id = i + 1;
+      return {
+        id,
+        title: `❤ အမှတ်တရ ${toMyanmarNumber(id)}`,
+        file: `${id}vd.mp4`
+      };
+    });
+
+    let currentIndex = 0;
+
+    const mainVideo = document.getElementById('mainVideo');
+    const videoFrame = document.getElementById('videoFrame');
+    const ratioPill = document.getElementById('ratioPill');
+    const currentTitle = document.getElementById('currentTitle');
+    const currentFile = document.getElementById('currentFile');
+    const errorBanner = document.getElementById('errorBanner');
+    const missingFile = document.getElementById('missingFile');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const autoNextToggle = document.getElementById('autoNextToggle');
+    const videoList = document.getElementById('videoList');
+    const searchInput = document.getElementById('searchInput');
+    const countLabel = document.getElementById('countLabel');
+    const playerSection = document.getElementById('playerSection');
+
+    // Auto-detect video aspect ratio (9:16 vs 16:9 vs 1:1)
+    function updateAspectRatio() {
+      const w = mainVideo.videoWidth;
+      const h = mainVideo.videoHeight;
+      if (!w || !h) return;
+
+      videoFrame.classList.remove('portrait', 'square');
+
+      const ratio = w / h;
+      if (ratio < 0.85) {
+        videoFrame.classList.add('portrait');
+        ratioPill.textContent = '9:16 Auto';
+      } else if (ratio >= 0.85 && ratio <= 1.15) {
+        videoFrame.classList.add('square');
+        ratioPill.textContent = '1:1 Auto';
+      } else {
+        ratioPill.textContent = '16:9 Auto';
+      }
+    }
+
+    mainVideo.addEventListener('loadedmetadata', updateAspectRatio);
+
+    function loadVideo(index, shouldPlay = false, shouldScroll = false) {
+      currentIndex = index;
+      const vid = videos[index];
+
+      errorBanner.classList.remove('show');
+      mainVideo.src = vid.file;
+      currentTitle.textContent = vid.title;
+      currentFile.textContent = `ဖိုင်အမည်: ${vid.file}`;
+      ratioPill.textContent = 'Auto';
+
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === videos.length - 1;
+
+      renderList(searchInput.value);
+
+      if (shouldScroll) {
+        playerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (shouldPlay) {
+        mainVideo.play().catch(() => {});
+      }
+    }
+
+    function renderList(filterText = '') {
+      const query = filterText.trim().toLowerCase();
+      const filtered = videos.filter(v =>
+        v.title.toLowerCase().includes(query) ||
+        v.file.toLowerCase().includes(query) ||
+        String(v.id).includes(query)
+      );
+
+      countLabel.textContent = `${toMyanmarNumber(filtered.length)} ပုဒ်`;
+      videoList.innerHTML = '';
+
+      if (filtered.length === 0) {
+        videoList.innerHTML = `<div class="empty-state">ရှာဖွေထားသော ဗီဒီယို မတွေ့ပါ။</div>`;
+        return;
+      }
+
+      filtered.forEach(vid => {
+        const idx = videos.findIndex(v => v.id === vid.id);
+        const isActive = idx === currentIndex;
+
+        const card = document.createElement('div');
+        card.className = `video-card ${isActive ? 'active' : ''}`;
+        card.innerHTML = `
+          <div class="thumb-box">
+            <video class="thumb-video" src="${vid.file}#t=0.5" preload="metadata" muted playsinline></video>
+            <div class="thumb-overlay">
+              <div class="play-icon">${isActive ? '❚❚' : '▶'}</div>
+            </div>
+            <span class="thumb-badge">${isActive ? 'ဖွင့်နေသည်' : '❤ #' + vid.id}</span>
+          </div>
+          <div class="card-info">
+            <h3>${vid.title}</h3>
+            <p>${vid.file}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => loadVideo(idx, true, true));
+        videoList.appendChild(card);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) loadVideo(currentIndex - 1, true);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < videos.length - 1) loadVideo(currentIndex + 1, true);
+    });
+
+    mainVideo.addEventListener('ended', () => {
+      if (autoNextToggle.checked && currentIndex < videos.length - 1) {
+        loadVideo(currentIndex + 1, true);
+      }
+    });
+
+    mainVideo.addEventListener('error', () => {
+      missingFile.textContent = videos[currentIndex].file;
+      errorBanner.classList.add('show');
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      renderList(e.target.value);
+    });
+
+    loadVideo(0, false);
+  </script>
+</body>
+</html>
